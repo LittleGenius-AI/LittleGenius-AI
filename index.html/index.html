@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LittleGenius - اسأل أي حاجة</title>
+<style>
+body{font-family:Arial;background:linear-gradient(135deg,#a855f7,#6366f1);min-height:100vh;margin:0;padding:20px;text-align:center;color:white}
+.box{background:white;color:#333;max-width:500px;margin:20px auto;padding:25px;border-radius:25px}
+h1{font-size:35px;margin:5px}
+input{width:90%;padding:15px;border-radius:15px;border:2px solid #a855f7;font-size:18px}
+button{background:#a855f7;color:white;border:none;padding:12px 25px;border-radius:15px;font-size:18px;margin-top:10px}
+#ans{background:#f5f3ff;padding:15px;border-radius:15px;margin-top:15px;text-align:right;line-height:1.8}
+img{max-width:100%;border-radius:15px}
+.chip{background:#ede9fe;padding:8px 12px;border-radius:20px;display:inline-block;margin:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🌟 LittleGenius 🌟</h1>
+<p>اسأل أي حاجة، وأنا هجاوبك!</p>
+<div class="box">
+<input id="q" placeholder="اكتب سؤالك... مثلا: ما هو الأسد؟">
+<br>
+<button onclick="ask()">اسألني ✨</button>
+<div>
+<span class="chip" onclick="quick('الأسد')">🦁 الأسد</span>
+<span class="chip" onclick="quick('الفضاء')">🚀 الفضاء</span>
+<span class="chip" onclick="quick('الأهرامات')">🏛️ الأهرامات</span>
+<span class="chip" onclick="quick('الماء')">💧 الماء</span>
+</div>
+<div id="ans">اكتب سؤالك فوق ودوس اسألني...</div>
+</div>
+<script>
+async function ask(){
+let q=document.getElementById('q').value.trim();
+if(!q) return;
+let a=document.getElementById('ans');
+a.innerHTML='بفكر... 🤔';
+try{
+let res=await fetch('https://ar.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q));
+let data=await res.json();
+if(data.extract){
+a.innerHTML='<h3>'+data.title+'</h3>'+(data.thumbnail?'<img src="'+data.thumbnail.source+'">':'')+'<p>'+data.extract+'</p>';
+}else{
+a.innerHTML='ملقيتش إجابة، جرب تكتب كلمة تانية، مثلا: الأسد، الفضاء، الأهرامات';
+}
+}catch(e){ a.innerHTML='فيه مشكلة في النت، جرب تاني'; }
+}
+function quick(t){ document.getElementById('q').value=t; ask(); }
+</script>
+</body>
+</html>
