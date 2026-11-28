@@ -776,3 +776,157 @@ ${request}
 اجعل الشرح منظمًا حسب المقرر الدراسي.
 `;
 }
+https://cu.edu.eg/
+/*
+ LittleGenius AI
+ Egyptian Universities Database
+ Academic Year: 2026-2027
+*/
+
+export const universityTypes = [
+  "حكومية",
+  "خاصة",
+  "أهلية",
+  "أزهرية",
+  "تكنولوجية",
+  "دولية",
+  "فروع جامعات أجنبية"
+];
+
+export const publicUniversities = [
+  "جامعة القاهرة",
+  "جامعة الإسكندرية",
+  "جامعة عين شمس",
+  "جامعة أسيوط",
+  "جامعة طنطا",
+  "جامعة المنصورة",
+  "جامعة الزقازيق",
+  "جامعة العاصمة",
+  "جامعة المنيا",
+  "جامعة المنوفية",
+  "جامعة قناة السويس",
+  "جامعة قنا",
+  "جامعة بني سويف",
+  "جامعة الفيوم",
+  "جامعة بنها",
+  "جامعة كفر الشيخ",
+  "جامعة سوهاج",
+  "جامعة بورسعيد",
+  "جامعة دمنهور",
+  "جامعة أسوان",
+  "جامعة دمياط",
+  "جامعة السويس",
+  "جامعة مدينة السادات",
+  "جامعة العريش",
+  "جامعة الوادي الجديد",
+  "جامعة مطروح",
+  "جامعة الأقصر",
+  "جامعة الغردقة"
+];
+
+// الهيكل الكامل لكل جامعة
+export const universities = [
+  {
+    id: "benha",
+    name: "جامعة بنها",
+    type: "حكومية",
+    governorate: "القليوبية",
+    city: "بنها",
+    address: null,
+    officialWebsite: "https://bu.edu.eg/",
+    faculties: [],
+    accreditationSource: null
+  },
+  {
+    id: "cairo",
+    name: "جامعة القاهرة",
+    type: "حكومية",
+    governorate: "الجيزة",
+    city: "الجيزة",
+    address: null,
+    officialWebsite: "https://cu.edu.eg/",
+    faculties: [],
+    accreditationSource: null
+  }
+];
+
+// نموذج بيانات الكلية
+export function createFaculty(data) {
+  return {
+    id: data.id,
+    name: data.name,
+    universityId: data.universityId,
+    address: data.address ?? null,
+    departments: data.departments ?? [],
+    durationYears: data.durationYears ?? null,
+    studySystem: data.studySystem ?? null,
+    admissionRequirements: data.admissionRequirements ?? [],
+    officialWebsite: data.officialWebsite ?? null
+  };
+}
+
+// نموذج بيانات القسم
+export function createDepartment(data) {
+  return {
+    id: data.id,
+    name: data.name,
+    facultyId: data.facultyId,
+    programs: data.programs ?? [],
+    academicYears: data.academicYears ?? []
+  };
+}
+
+// نموذج بيانات الفرقة والمقرر
+export function createCourse(data) {
+  return {
+    id: data.id,
+    name: data.name,
+    departmentId: data.departmentId,
+    academicYear: data.academicYear,
+    semester: data.semester,
+    creditHours: data.creditHours ?? null,
+    description: data.description ?? "",
+    topics: data.topics ?? [],
+    references: data.references ?? [],
+    exams: data.exams ?? [],
+    officialSource: data.officialSource ?? null,
+    lastUpdated: data.lastUpdated ?? null,
+    verified: false
+  };
+}
+
+// البحث عن جامعة
+export function searchUniversity(query) {
+  return universities.filter(university =>
+    university.name.includes(query) ||
+    university.city.includes(query) ||
+    university.governorate.includes(query)
+  );
+}
+
+// البحث عن كلية داخل جامعة
+export function searchFaculty(universityId, query) {
+  const university = universities.find(
+    item => item.id === universityId
+  );
+
+  if (!university) return [];
+
+  return university.faculties.filter(faculty =>
+    faculty.name.includes(query)
+  );
+}
+
+// عرض مناهج فرقة معينة
+export function getCourses(department, year, semester) {
+  return department.academicYears
+    .filter(item => item.year === year)
+    .flatMap(item => item.courses)
+    .filter(course => course.semester === semester);
+}
+
+// التحقق من اعتماد المعلومات
+export function isVerified(course) {
+  return course.verified === true &&
+    Boolean(course.officialSource);
+}
