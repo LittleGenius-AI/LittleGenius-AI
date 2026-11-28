@@ -88,7 +88,7 @@ function quick(t){ document.getElementById("q").value=t; ask(); }
 function ask(){
   let q = document.getElementById("q").value.trim();
   let box = document.getElementById("answer");
-  if(!q){ box.innerHTML="اكتب سؤال الأول!"; return; }
+  if(!q){ box.innerHTML="!"; return; }
   q = q.replace(/[؟?]/g,"").replace(/ما هو /g,"").replace(/ما هي /g,"").replace(/من هو /g,"").replace(/ما /g,"");
   let found = data.find(d => q.includes(d.k) || d.k.includes(q));
   if(found){ box.innerHTML = found.a; }
@@ -98,7 +98,7 @@ function ask(){
     let found2 = null;
     for(let w of words){ found2 = data.find(d => d.k.includes(w) && w.length>2); if(found2) break; }
     if(found2) box.innerHTML = found2.a;
-    else box.innerHTML = "لسه مش عارفة السؤال ده، جرب تكتب: أركان الإسلام، النبي محمد، القرآن، الصلاة، الأهرامات، نهر النيل، الجمع، الضرب";
+    else box.innerHTML = ، جرب تكتب: أركان الإسلام، النبي محمد، القرآن، الصلاة الأهرامات، نهر النيل، الجمع، الضرب";
   }
 }
 </script>
