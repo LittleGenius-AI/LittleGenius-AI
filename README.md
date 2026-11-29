@@ -1165,3 +1165,97 @@ ${question || "اشرح الدرس شرحا كاملا"}
 ابدأ الشرح بطريقة منظمة.
 `;
 }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LittleGenius-AI</title>
+<style>
+* { box-sizing: border-box; font-family: 'Segoe UI', Arial; }
+body { background: linear-gradient(135deg, #667eea, #764ba2); margin: 0; padding: 15px; min-height: 100vh; }
+.container { max-width: 700px; margin: auto; background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+h1 { text-align: center; color: #6a5acd; margin: 5px; }
+.subtitle { text-align: center; color: #888; font-size: 14px; }
+.tabs { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; justify-content: center; }
+.tab { padding: 10px 16px; border: none; border-radius: 20px; background: #eee; cursor: pointer; font-weight: bold; }
+.tab.active { background: #6a5acd; color: white; }
+input, select { width: 100%; padding: 13px; border-radius: 12px; border: 2px solid #eee; margin: 8px 0; font-size: 16px; }
+.btn { width: 100%; padding: 13px; background: #6a5acd; color: white; border: none; border-radius: 12px; font-size: 17px; font-weight: bold; cursor: pointer; }
+.btn2 { background: #ff6b6b; }
+.card { background: #f8f9ff; padding: 18px; border-radius: 15px; margin-top: 15px; line-height: 1.8; white-space: pre-wrap; }
+.quiz-opt { display: block; width: 100%; padding: 12px; margin: 6px 0; background: white; border: 2px solid #eee; border-radius: 12px; cursor: pointer; text-align: right; }
+.quiz-opt:hover { border-color: #6a5acd; }
+.flash { background: #fff3cd; padding: 25px; border-radius: 15px; text-align: center; font-size: 19px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+.hidden { display: none; }
+.footer { text-align: center; margin-top: 20px; color: #aaa; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🤍 LittleGenius-AI</h1>
+<p class="subtitle">مساعدك الذكي في المذاكرة - تالتة اعدادي</p>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('askTab', this)">💬 اسألني</button>
+<button class="tab" onclick="showTab('quizTab', this)">📝 كويز</button>
+<button class="tab" onclick="showTab('flashTab', this)">📚 بطاقات</button>
+<button class="tab" onclick="showTab('deenTab', this)">🕌 ديني</button>
+</div>
+
+<!-- قسم اسألني -->
+<div id="askTab">
+<select id="subject">
+<option value="all">كل المواد</option>
+<option value="علوم">علوم</option>
+<option value="رياضيات">رياضيات</option>
+<option value="دراسات">دراسات</option>
+<option value="عربي">عربي</option>
+<option value="انجليزي">انجليزي</option>
+<option value="دين">دين</option>
+</select>
+<input id="question" placeholder="اكتب سؤالك هنا... مثال: ما هي الخلية؟">
+<button class="btn" onclick="ask()">اسألني ✨</button>
+<div id="answer" class="card">الإجابة هتظهر هنا... جربي تسألي عن الخلية، نهر النيل، الصلاة، مساحة المربع</div>
+</div>
+
+<!-- قسم الكويز -->
+<div id="quizTab" class="hidden">
+<div id="quizBox" class="card">دوسي ابدأ الكويز</div>
+<button class="btn" onclick="nextQuiz()">ابدأ الكويز 🎲</button>
+<div id="score" style="text-align:center; margin-top:10px; font-weight:bold;"></div>
+</div>
+
+<!-- قسم البطاقات -->
+<div id="flashTab" class="hidden">
+<div class="flash" id="flashCard" onclick="flipFlash()">دوسي عليا: ما هي الخلية؟</div>
+<button class="btn btn2" onclick="nextFlash()">بطاقة جديدة ➡️</button>
+</div>
+
+<!-- قسم ديني -->
+<div id="deenTab" class="hidden">
+<button class="btn" onclick="randomDeen()">سؤال ديني عشوائي 🕌</button>
+<div id="deenAns" class="card">دوسي على الزرار وهيجيلك سؤال ديني وإجابته...</div>
+</div>
+
+<p class="footer">Made with 🤍 by Amina - LittleGenius-AI</p>
+</div>
+
+<script>
+// ============ قاعدة بيانات المناهج - تالتة اعدادي ============
+const lessons = [
+  { subject: "علوم", keywords: ["خلية", "الخلية"], answer: "🔬 العلوم - الخلية:\nالخلية هي وحدة بناء الكائن الحي.\nتتكون من: نواة، سيتوبلازم، غشاء بلازمي.\nالنواة هي اللي بتتحكم في كل حاجة في الخلية." },
+  { subject: "علوم", keywords: ["ذرة", "الذرة", "عنصر"], answer: "⚛️ العلوم - الذرة:\nالذرة هي أصغر جزء في المادة.\nتتكون من بروتونات (+)، نيوترونات، وإلكترونات (-)." },
+  { subject: "علوم", keywords: ["حركة", "سرعة"], answer: "🚗 العلوم - الحركة:\nالسرعة = المسافة ÷ الزمن\nمثال: لو مشيت 100 متر في 10 ثواني، سرعتك = 10 م/ث" },
+  { subject: "رياضيات", keywords: ["مربع", "مساحة"], answer: "📐 الرياضيات - مساحة المربع:\nمساحة المربع = طول الضلع × نفسه\nمثال: ضلع 5 سم، المساحة = 25 سم مربع" },
+  { subject: "رياضيات", keywords: ["دائرة", "محيط"], answer: "⭕ الرياضيات - الدائرة:\nمحيط الدائرة = 2 × ط × نصف القطر\nمساحة الدائرة = ط × نصف القطر × نصف القطر" },
+  { subject: "رياضيات", keywords: ["معادلة", "س"], answer: "➗ الرياضيات - المعادلات:\nعشان تحل معادلة زي س + 5 = 12\nودي الـ 5 الناحية التانية بعكس الإشارة: س = 12 - 5 = 7" },
+  { subject: "دراسات", keywords: ["نيل", "النيل"], answer: "🌊 الدراسات - نهر النيل:\nأطول أنهار العالم، طوله حوالي 6670 كم.\nيمر بـ 11 دولة، ومصر هي المصب بتاعه.\nله رافدين: النيل الأبيض والنيل الأزرق." },
+  { subject: "دراسات", keywords: ["قناة السويس", "السويس"], answer: "🚢 الدراسات - قناة السويس:\nافتتحت سنة 1869.\nبتربط بين البحر الأحمر والبحر المتوسط.\nوفرت وقت كبير للسفن بدل اللف حول أفريقيا." },
+  { subject: "عربي", keywords: ["فاعل", "نحو"], answer: "📖 العربي - الفاعل:\nالفاعل هو اللي عمل الفعل.\nمثال: كتبَ أحمدُ الدرسَ -> أحمد هو الفاعل، مرفوع بالضمة." },
+  { subject: "عربي", keywords: ["مفعول", "مفعول به"], answer: "📖 العربي - المفعول به:\nهو اللي وقع عليه الفعل، وبيكون منصوب.\nمثال: قرأ محمدٌ الكتابَ -> الكتابَ هو المفعول به." },
+  { subject: "انجليزي", keywords: ["present", "مضارع"], answer: "🇬🇧 English - Present Simple:\nبنستخدمه للعادات والحقائق.\nI play / He plays - بنضيف s مع he / she / it" },
+  { subject: "دين", keywords: ["صلاة", "الصلاة"], answer: "🕌 الدين - الصلاة:\nالركن الثاني من أركان الإسلام.\nعددها 5: الفجر 2، الظهر 4، العصر 4، المغرب 3، العشاء 4." },
+  { subject: "دين", keywords: ["صوم", "رمضان", "الصيام"], answer: "🌙 الدين - الصيام:\nالركن الرابع من أركان الإسلام.\nصوم رمضان فرض على كل مسلم بالغ قادر." },
+  { subject: "دين", keywords: ["اركان", "أركان الإسلام"], answer: "🕌 أ
+  
