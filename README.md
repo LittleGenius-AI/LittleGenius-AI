@@ -1259,3 +1259,4 @@ const lessons = [
   { subject: "دين", keywords: ["صوم", "رمضان", "الصيام"], answer: "🌙 الدين - الصيام:\nالركن الرابع من أركان الإسلام.\nصوم رمضان فرض على كل مسلم بالغ قادر." },
   { subject: "دين", keywords: ["اركان", "أركان الإسلام"], answer: "🕌 أ
   
+<button onclick="document.body.style.background='#222'; document.body.style.color='white'">🌙 الوضع الليلي</button>
