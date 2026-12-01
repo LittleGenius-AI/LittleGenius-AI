@@ -1271,3 +1271,5 @@ function randomQuestion() {
   document.getElementById("answer").innerText = islamicQ[random];
                                 }
                                 
+<div onclick="this.innerText='الإجابة: الخلية هي وحدة البناء'" style="background:#ffe4e1; padding:20px; border-radius:15px; cursor:pointer;">: الخلية؟
+</div>
