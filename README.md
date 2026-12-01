@@ -1260,3 +1260,14 @@ const lessons = [
   { subject: "دين", keywords: ["اركان", "أركان الإسلام"], answer: "🕌 أ
   
 <button onclick="document.body.style.background='#222'; document.body.style.color='white'">🌙 الوضع الليلي</button>
+const islamicQ = [
+  "من هو أول الأنبياء؟ الإجابة: سيدنا آدم عليه السلام",
+  "ما هي أول سورة نزلت في القرآن؟ الإجابة: سورة العلق",
+  "كم عدد أركان الإسلام؟ الإجابة: 5 أركان"
+];
+
+function randomQuestion() {
+  let random = Math.floor(Math.random() * islamicQ.length);
+  document.getElementById("answer").innerText = islamicQ[random];
+                                }
+                                
